@@ -1,0 +1,24 @@
+---
+- name: Initialise the repo list
+  ansible.builtin.set_fact:
+    __set_repos: []
+
+- name: Check whether to include the demo maven repos
+  ansible.builtin.set_fact:
+    __set_repos: "{{ __set_repos + __nexus_config_lightwell_demo_maven_repos }}"
+  when: nexus_config_lightwell_include_demo_maven
+
+- name: Check whether to include the prod maven repos
+  ansible.builtin.set_fact:
+    __set_repos: "{{ __set_repos + __nexus_config_lightwell_prod_maven_repos }}"
+  when: nexus_config_lightwell_include_prod_maven
+
+- name: Check whether to include the prod PyPi repos
+  ansible.builtin.set_fact:
+    __set_repos: "{{ __set_repos + __nexus_config_lightwell_prod_pypi_repos }}"
+  when: nexus_config_lightwell_include_prod_pypi
+
+- name: Check whether to include the prod npm repos
+  ansible.builtin.set_fact:
+    __set_repos: "{{ __set_repos + __nexus_config_lightwell_prod_npm_repos }}"
+  when: nexus_config_lightwell_include_prod_npm

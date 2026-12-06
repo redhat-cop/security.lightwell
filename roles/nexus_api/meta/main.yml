@@ -1,0 +1,13 @@
+galaxy_info:
+  author: Derek Waters (dwaters@redhat.com)
+  description: This role is used to make API calls to Sonatype Nexus
+  company: Red Hat
+  license: GPL-2.0-or-later
+  min_ansible_version: "2.1"
+
+  galaxy_tags:
+    - sonatype
+    - nexus
+    - api
+
+dependencies: []

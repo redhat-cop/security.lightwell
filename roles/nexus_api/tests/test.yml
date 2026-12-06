@@ -1,0 +1,17 @@
+---
+- name: Test the nexus_api role
+  hosts: localhost
+  connection: local
+
+  tasks:
+    - name: Check the status endpoint
+      ansible.builtin.include_role:
+        name: security.lightwell.nexus_api
+        apply:
+          vars:
+            nexus_api_path: "service/rest/v1/status"
+            nexus_api_method: "GET"
+
+    - name: Validate that the status endpoint succeeds
+      ansible.builtin.assert:
+        that: nexus_api_result.success

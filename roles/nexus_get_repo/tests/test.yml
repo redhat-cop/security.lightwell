@@ -1,0 +1,20 @@
+---
+- name: Test the nexus_get_repo role
+  hosts: localhost
+  connection: local
+  vars:
+    __check_repo_name: test_repo
+
+  tasks:
+    - name: Get Repo details
+      ansible.builtin.include_role:
+        name: security.lightwell.nexus_get_repo
+        apply:
+          vars:
+            nexus_get_repo_format: maven
+            nexus_get_repo_type: group
+            nexus_get_repo_name: "{{ __check_repo_name }}"
+
+    - name: Verify repo details
+      ansible.builtin.assert:
+        that: nexus_get_repo_result.name == __check_repo_name

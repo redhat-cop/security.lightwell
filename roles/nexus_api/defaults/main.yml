@@ -1,0 +1,4 @@
+---
+nexus_api_scheme: https
+nexus_api_port: 8082
+nexus_api_admin_username: admin

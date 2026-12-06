@@ -1,0 +1,303 @@
+---
+__nexus_config_lightwell_ssrf_add_allowed_domains:
+  - "packages.redhat.com"
+
+__nexus_config_lightwell_demo_maven_repos:
+  - format: maven
+    type: proxy
+    details:
+      name: lightwell-validated-java-demo
+      format: "maven2"
+      online: true
+      type: "proxy"
+      proxy:
+        contentMaxAge: -1
+        metadataMaxAge: 1440
+        preserveEncodedCharacters: false
+        remoteUrl: "https://packages.redhat.com/lightwell/public-lightwell-demo/java/validated/"
+      negativeCache:
+        enabled: true
+        timeToLive: 1440
+      storage:
+        blobStoreName: "default"
+        strictContentTypeValidation: true
+        writePolicy: "ALLOW"
+      httpClient:
+        authentication: null
+      maven:
+        contentDisposition: "ATTACHMENT"
+        layoutPolicy: "STRICT"
+        versionPolicy: "RELEASE"
+  - format: maven
+    type: proxy
+    details:
+      name: lightwell-remediated-java-demo
+      format: "maven2"
+      online: true
+      type: "proxy"
+      proxy:
+        contentMaxAge: -1
+        metadataMaxAge: 1440
+        preserveEncodedCharacters: false
+        remoteUrl: "https://packages.redhat.com/lightwell/public-lightwell-demo/java/remediated/"
+      negativeCache:
+        enabled: true
+        timeToLive: 1440
+      storage:
+        blobStoreName: "default"
+        strictContentTypeValidation: true
+        writePolicy: "ALLOW"
+      httpClient:
+        authentication: null
+      maven:
+        contentDisposition: "ATTACHMENT"
+        layoutPolicy: "STRICT"
+        versionPolicy: "RELEASE"
+  - format: maven
+    type: group
+    details:
+      name: lightwell-enabled-maven-demo
+      format: "maven2"
+      online: true
+      type: "group"
+      storage:
+        blobStoreName: default
+        strictContentTypeValidation: true
+      group:
+        memberNames:
+          - lightwell-remediated-java-demo
+          - lightwell-validated-java-demo
+          - maven-central
+
+__nexus_config_lightwell_prod_maven_repos:
+  - format: maven
+    type: proxy
+    details:
+      name: lightwell-validated-java
+      format: "maven2"
+      online: true
+      type: "proxy"
+      proxy:
+        contentMaxAge: -1
+        metadataMaxAge: 1440
+        preserveEncodedCharacters: false
+        remoteUrl: "https://packages.redhat.com/lightwell/java/validated/"
+      negativeCache:
+        enabled: true
+        timeToLive: 1440
+      storage:
+        blobStoreName: "default"
+        strictContentTypeValidation: true
+        writePolicy: "ALLOW"
+      httpClient:
+        authentication:
+          type: username
+          username: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_USER') }}"
+          password: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_TOKEN') }}"
+      maven:
+        contentDisposition: "ATTACHMENT"
+        layoutPolicy: "STRICT"
+        versionPolicy: "RELEASE"
+  - format: maven
+    type: proxy
+    details:
+      name: lightwell-remediated-java
+      format: "maven2"
+      online: true
+      type: "proxy"
+      proxy:
+        contentMaxAge: -1
+        metadataMaxAge: 1440
+        preserveEncodedCharacters: false
+        remoteUrl: "https://packages.redhat.com/lightwell/java/remediated/"
+      negativeCache:
+        enabled: true
+        timeToLive: 1440
+      storage:
+        blobStoreName: "default"
+        strictContentTypeValidation: true
+        writePolicy: "ALLOW"
+      httpClient:
+        authentication:
+          type: username
+          username: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_USER') }}"
+          password: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_TOKEN') }}"
+      maven:
+        contentDisposition: "ATTACHMENT"
+        layoutPolicy: "STRICT"
+        versionPolicy: "RELEASE"
+  - format: maven
+    type: group
+    details:
+      name: lightwell-enabled-maven
+      format: "maven2"
+      online: true
+      type: "group"
+      storage:
+        blobStoreName: default
+        strictContentTypeValidation: true
+      group:
+        memberNames:
+          - lightwell-remediated-java
+          - lightwell-validated-java
+          - maven-central
+
+__nexus_config_lightwell_prod_npm_repos:
+  - format: npm
+    type: proxy
+    details:
+      name: lightwell-validated-javascript
+      format: npm
+      type: proxy
+      online: true
+      storage:
+        blobStoreName: default
+        strictContentTypeValidation: true
+        writePolicy: "ALLOW"
+      proxy:
+        remoteUrl: "https://packages.redhat.com/lightwell/javascript/validated/"
+        contentMaxAge: -1
+        metadataMaxAge: 1440
+        preserveEncodedCharacters: false
+      negativeCache:
+        enabled: true
+        timeToLive: 1440
+      httpClient:
+        authentication:
+          type: username
+          username: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_USER') }}"
+          password: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_TOKEN') }}"
+      npm:
+        removeQuarantinedVersions: false
+  - format: npm
+    type: proxy
+    details:
+      name: npmjs-default
+      format: npm
+      type: proxy
+      online: true
+      storage:
+        blobStoreName: default
+        strictContentTypeValidation: true
+        writePolicy: "ALLOW"
+      proxy:
+        remoteUrl: "https://registry.npmjs.org"
+        contentMaxAge: -1
+        metadataMaxAge: 1440
+        preserveEncodedCharacters: false
+      negativeCache:
+        enabled: true
+        timeToLive: 1440
+      httpClient:
+        authentication: null
+      npm:
+        removeQuarantinedVersions: false
+  - format: npm
+    type: group
+    details:
+      name: lightwell-enabled-npm
+      format: "npm"
+      online: true
+      type: "group"
+      storage:
+        blobStoreName: default
+        strictContentTypeValidation: true
+      group:
+        memberNames:
+          - lightwell-validated-javascript
+          - npmjs-default
+
+__nexus_config_lightwell_prod_pypi_repos:
+  - format: pypi
+    type: proxy
+    details:
+      name: lightwell-remediated-python
+      format: pypi
+      type: proxy
+      online: true
+      storage:
+        blobStoreName: default
+        strictContentTypeValidation: true
+        writePolicy: "ALLOW"
+      proxy:
+        remoteUrl: "https://packages.redhat.com/lightwell/python/remediated/"
+        contentMaxAge: -1
+        metadataMaxAge: 1440
+        preserveEncodedCharacters: false
+      negativeCache:
+        enabled: true
+        timeToLive: 1440
+      httpClient:
+        authentication:
+          type: username
+          username: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_USER') }}"
+          password: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_TOKEN') }}"
+      pypi:
+        suffix: "/simple"
+        removeQuarantinedVersions: false
+  - format: pypi
+    type: proxy
+    details:
+      name: lightwell-validated-python
+      format: pypi
+      type: proxy
+      online: true
+      storage:
+        blobStoreName: default
+        strictContentTypeValidation: true
+        writePolicy: "ALLOW"
+      proxy:
+        remoteUrl: "https://packages.redhat.com/lightwell/python/validated/"
+        contentMaxAge: -1
+        metadataMaxAge: 1440
+        preserveEncodedCharacters: false
+      negativeCache:
+        enabled: true
+        timeToLive: 1440
+      httpClient:
+        authentication:
+          type: username
+          username: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_USER') }}"
+          password: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_TOKEN') }}"
+      pypi:
+        suffix: "/simple"
+        removeQuarantinedVersions: false
+  - format: pypi
+    type: proxy
+    details:
+      name: pypi-default
+      format: pypi
+      type: proxy
+      online: true
+      storage:
+        blobStoreName: default
+        strictContentTypeValidation: true
+        writePolicy: "ALLOW"
+      proxy:
+        remoteUrl: "https://pypi.org/"
+        contentMaxAge: -1
+        metadataMaxAge: 1440
+        preserveEncodedCharacters: false
+      negativeCache:
+        enabled: true
+        timeToLive: 1440
+      httpClient:
+        authentication: null
+      pypi:
+        suffix: "/simple"
+        removeQuarantinedVersions: false
+  - format: pypi
+    type: group
+    details:
+      name: lightwell-enabled-pypi
+      format: "pypi"
+      online: true
+      type: "group"
+      storage:
+        blobStoreName: default
+        strictContentTypeValidation: true
+      group:
+        memberNames:
+          - lightwell-remediated-python
+          - lightwell-validated-python
+          - pypi-default

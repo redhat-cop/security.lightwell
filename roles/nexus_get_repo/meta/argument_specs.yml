@@ -1,0 +1,46 @@
+---
+argument_specs:
+  main:
+    short_description: An Ansible Role to get the details of a Sonatype Nexus Repository.
+
+    options:
+      nexus_get_repo_format:
+        description: "The format of the repository, as used by the Sonatype Nexus API. Refer to Nexus API Docs for more information"
+        type: str
+        required: true
+      nexus_get_repo_type:
+        description: The type of the repository (proxy, group or hosted)
+        type: str
+        choices:
+          - "proxy"
+          - "hosted"
+          - "group"
+        required: true
+      nexus_get_repo_name:
+        description: "The name of the repository."
+        type: dict
+        required: true
+
+      nexus_api_scheme:
+        description: The connection scheme used to access the Sonatype Nexus API (http or https)
+        type: str
+        default: "https"
+        choices:
+          - "http"
+          - "https"
+      nexus_api_hostname:
+        description: The hostname of the Sonatype Nexus API
+        type: str
+        required: true
+      nexus_api_port:
+        description: The port number used to access the Sonatype Nexus API
+        type: str
+        default: "8082"
+      nexus_api_admin_username:
+        description: The admin username to access the Sonatype Nexus API
+        type: str
+        default: "admin"
+      nexus_api_admin_password:
+        description: The admin password to access the Sonatype Nexus API
+        type: str
+        required: true

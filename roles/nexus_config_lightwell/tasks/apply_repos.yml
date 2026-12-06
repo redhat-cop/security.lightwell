@@ -1,0 +1,10 @@
+---
+- name: Apply the repos
+  ansible.builtin.include_role:
+    name: security.lightwell.nexus_set_repo
+    apply:
+      vars:
+        nexus_set_repo_format: "{{ item.format }}"
+        nexus_set_repo_type: "{{ item.type }}"
+        nexus_set_repo_details: "{{ item.details }}"
+  loop: "{{ __set_repos }}"

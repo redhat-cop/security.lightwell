@@ -1,0 +1,5 @@
+---
+nexus_config_lightwell_include_demo_maven: false
+nexus_config_lightwell_include_prod_maven: true
+nexus_config_lightwell_include_prod_pypi: true
+nexus_config_lightwell_include_prod_npm: true

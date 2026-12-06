@@ -1,0 +1,9 @@
+---
+- name: Test Nexus Configuration
+  hosts: localhost
+  connection: local
+
+  tasks:
+    - name: Configure Lightwell in Sonatype Nexus
+      ansible.builtin.include_role:
+        name: security.lightwell.nexus_config_lightwell

@@ -1,0 +1,17 @@
+galaxy_info:
+  author: Derek Waters (dwaters@redhat.com)
+  description: This role is used to setup Lightwell configuration in Sonatype Nexus
+  company: Red Hat
+  license: GPL-2.0-or-later
+  min_ansible_version: "2.1"
+
+  galaxy_tags:
+    - sonatype
+    - nexus
+    - lightwell
+    - repository
+    - maven
+    - npm
+    - pypi
+
+dependencies: []

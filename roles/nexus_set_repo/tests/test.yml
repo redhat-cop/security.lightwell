@@ -1,0 +1,39 @@
+---
+- name: Test the nexus_set_repo role
+  hosts: localhost
+  connection: local
+
+  tasks:
+    - name: Set Repo Details
+      ansible.builtin.include_role:
+        name: security.lightwell.nexus_set_repo
+        apply:
+          vars:
+            nexus_set_repo_format: pypi
+            nexus_set_repo_type: proxy
+            nexus_set_repo_details:
+              name: test_repo
+              format: pypi
+              type: proxy
+              online: true
+              storage:
+                blobStoreName: default
+                strictContentTypeValidation: true
+                writePolicy: "ALLOW"
+              proxy:
+                remoteUrl: "https://pypi.org/"
+                contentMaxAge: -1
+                metadataMaxAge: 1440
+                preserveEncodedCharacters: false
+              negativeCache:
+                enabled: true
+                timeToLive: 1440
+              httpClient:
+                authentication: null
+              pypi:
+                suffix: "/simple"
+                removeQuarantinedVersions: false
+
+    - name: Verify result
+      ansible.builtin.assert:
+        that: nexus_api_result.success

@@ -1,0 +1,46 @@
+---
+argument_specs:
+  main:
+    short_description: An Ansible Role to setup the configuration of Lightwell repositories in Sonatype Nexus
+
+    options:
+      nexus_config_lightwell_include_demo_maven:
+        description: Indicates whether to configure the demo Maven Lightwell repositories
+        type: bool
+        default: false
+      nexus_config_lightwell_include_prod_maven:
+        description: Indicates whether to configure the live Maven Lightwell repositories
+        type: bool
+        default: true
+      nexus_config_lightwell_include_prod_pypi:
+        description: Indicates whether to configure the live PyPi Lightwell repositories
+        type: bool
+        default: true
+      nexus_config_lightwell_include_prod_npm:
+        description: Indicates whether to configure the live NPM Lightwell repositories
+        type: bool
+        default: true
+
+      nexus_api_scheme:
+        description: The connection scheme used to access the Sonatype Nexus API (http or https)
+        type: str
+        default: "https"
+        choices:
+          - "http"
+          - "https"
+      nexus_api_hostname:
+        description: The hostname of the Sonatype Nexus API
+        type: str
+        required: true
+      nexus_api_port:
+        description: The port number used to access the Sonatype Nexus API
+        type: str
+        default: "8082"
+      nexus_api_admin_username:
+        description: The admin username to access the Sonatype Nexus API
+        type: str
+        default: "admin"
+      nexus_api_admin_password:
+        description: The admin password to access the Sonatype Nexus API
+        type: str
+        required: true

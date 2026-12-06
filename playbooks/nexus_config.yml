@@ -1,0 +1,18 @@
+---
+# export LIGHTWELL_USER='org-id|account' LIGHTWELL_TOKEN='token'
+# Define the details of your Sonatype Nexus server in an extra_vars.yml file:
+#
+# ---
+# nexus_api_scheme: [http|https] <default is https>
+# nexus_api_hostname: <hostname of Nexus API server>
+# nexus_api_port: <port for API - default is 8082>
+# nexus_api_admin_username: <username for the Nexus admin user - default is 'admin'>
+# nexus_api_admin_password: <ansible-vaulted password for the Nexus admin user>
+#
+# ansible-playbook -e @extra_vars.yml security.lightwell.nexus_config
+- name: Configure Sonatype Nexus with Lightwell repositories
+  hosts: localhost
+  gather_facts: false
+  connection: local
+  roles:
+    - security.lightwell.nexus_config_lightwell
