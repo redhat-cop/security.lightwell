@@ -1,0 +1,7 @@
+---
+- name: Build the list of applicable repositories
+  ansible.builtin.include_tasks: build_repo_list.yml
+- name: Configure the server's SSRF Policy
+  ansible.builtin.include_tasks: update_ssrf_policy.yml
+- name: Ensure the required repositories are configured
+  ansible.builtin.include_tasks: apply_repos.yml

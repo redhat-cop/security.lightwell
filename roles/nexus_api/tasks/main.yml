@@ -1,0 +1,9 @@
+---
+- name: Construct the full URI
+  ansible.builtin.set_fact:
+    __full_uri: "{{ nexus_api_scheme }}://{{ nexus_api_hostname }}:{{ nexus_api_port }}/{{ nexus_api_path }}"
+  delegate_to: localhost
+
+- name: Run API tasks based on HTTP method
+  ansible.builtin.include_tasks:
+    file: "{{ (nexus_api_method == 'GET') | ternary('getmethod', 'bodymethod') }}.yml"

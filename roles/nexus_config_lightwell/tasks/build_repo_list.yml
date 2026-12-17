@@ -1,0 +1,37 @@
+---
+- name: Initialise the repo list
+  ansible.builtin.set_fact:
+    __nexus_config_set_repos: []
+
+- name: Check whether to include the demo maven repos
+  ansible.builtin.set_fact:
+    __nexus_config_set_repos: "{{ __nexus_config_set_repos + __nexus_config_lightwell_demo_maven_repos }}"
+  when: nexus_config_lightwell_include_demo_maven
+
+- name: Verify that the Lightwell username and token are defined
+  ansible.builtin.assert:
+    that:
+      - nexus_config_lightwell_security_username is defined
+      - nexus_config_lightwell_security_username | string | trim | length > 0
+      - nexus_config_lightwell_security_password is defined
+      - nexus_config_lightwell_security_password | string | trim | length > 0
+    fail_msg: "You must define the LIGHTWELL_USER and LIGHTWELL_TOKEN env vars or the equivalent extra_vars to use the Lightwell prod repos"
+  when: >-
+    nexus_config_lightwell_include_prod_maven or
+    nexus_config_lightwell_include_prod_npm or
+    nexus_config_lightwell_include_prod_pypi
+
+- name: Check whether to include the prod maven repos
+  ansible.builtin.set_fact:
+    __nexus_config_set_repos: "{{ __nexus_config_set_repos + __nexus_config_lightwell_prod_maven_repos }}"
+  when: nexus_config_lightwell_include_prod_maven
+
+- name: Check whether to include the prod PyPi repos
+  ansible.builtin.set_fact:
+    __nexus_config_set_repos: "{{ __nexus_config_set_repos + __nexus_config_lightwell_prod_pypi_repos }}"
+  when: nexus_config_lightwell_include_prod_pypi
+
+- name: Check whether to include the prod npm repos
+  ansible.builtin.set_fact:
+    __nexus_config_set_repos: "{{ __nexus_config_set_repos + __nexus_config_lightwell_prod_npm_repos }}"
+  when: nexus_config_lightwell_include_prod_npm

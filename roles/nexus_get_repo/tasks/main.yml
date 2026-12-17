@@ -1,0 +1,17 @@
+---
+- name: Call the Nexus API endpoint
+  ansible.builtin.include_role:
+    name: nexus_api
+    apply:
+      vars:
+        nexus_api_path: "service/rest/v1/repositories/{{ nexus_get_repo_format }}/{{ nexus_get_repo_type }}/{{ nexus_get_repo_name }}"
+        nexus_api_method: "GET"
+
+- name: Fail if the repo was not found
+  ansible.builtin.assert:
+    that: nexus_api_result.success
+    msg: "The repository {{ nexus_get_repo_type }} {{ nexus_get_repo_format }} repo '{{ nexus_get_repo_name }}' was not found."
+
+- name: Set the result data
+  ansible.builtin.set_fact:
+    nexus_get_repo_result: "{{ nexus_api_result.output }}"

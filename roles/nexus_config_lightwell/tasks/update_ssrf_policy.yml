@@ -1,0 +1,30 @@
+---
+- name: Get Current SSRF Policy
+  ansible.builtin.include_role:
+    name: security.lightwell.nexus_api
+    apply:
+      vars:
+        nexus_api_path: "service/rest/v1/security/ssrf-protection"
+        nexus_api_method: "GET"
+
+- name: Check that the call succeeded
+  ansible.builtin.assert:
+    that:
+      - nexus_api_result.success
+
+- name: Set the updated SSRF Policy
+  ansible.builtin.include_role:
+    name: security.lightwell.nexus_api
+    apply:
+      vars:
+        nexus_api_path: "service/rest/v1/security/ssrf-protection"
+        nexus_api_method: "PUT"
+        nexus_api_body:
+          enabled: "{{ nexus_api_result.output.enabled }}"
+          allowedIPs: "{{ nexus_api_result.output.allowedIPs }}"
+          allowedDomains: "{{ nexus_api_result.output.allowedDomains + __nexus_config_lightwell_ssrf_add_allowed_domains }}"
+
+- name: Check that the policy was updated
+  ansible.builtin.assert:
+    that:
+      - nexus_api_result.success

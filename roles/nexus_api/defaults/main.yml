@@ -1,0 +1,7 @@
+---
+nexus_api_scheme: "https"
+nexus_api_port: "{{ ansible_port | default(8082) }}"
+nexus_api_hostname: "{{ ansible_host | default(inventory_hostname) }}"
+nexus_api_admin_username: "{{ ansible_user | default('admin') }}"
+nexus_api_admin_password: "{{ ansible_password | default(omit) }}"
+nexus_api_no_log: true

@@ -1,0 +1,12 @@
+---
+nexus_config_lightwell_include_demo_maven: false
+nexus_config_lightwell_include_prod_maven: true
+nexus_config_lightwell_include_prod_pypi: true
+nexus_config_lightwell_include_prod_npm: true
+nexus_config_lightwell_security_username: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_USER') }}"
+nexus_config_lightwell_security_password: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_TOKEN') }}"
+nexus_api_scheme: "https"
+nexus_api_port: "{{ ansible_port | default(8082) }}"
+nexus_api_hostname: "{{ ansible_host | default(inventory_hostname) }}"
+nexus_api_admin_username: "{{ ansible_user | default('admin') }}"
+nexus_api_admin_password: "{{ ansible_password | default(omit) }}"
