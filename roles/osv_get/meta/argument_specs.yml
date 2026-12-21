@@ -1,0 +1,60 @@
+---
+argument_specs:
+  main:
+    short_description: Get latest OSV manifest from Lightwell's pulp and inform about changes
+
+    options:
+      lightwell_user:
+        description: HTTP username for Lightwell API
+        type: str
+        default: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_USER') }}"
+      lightwell_token:
+        description: HTTP token/password for Lightwell API
+        type: str
+        default: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_TOKEN') }}"
+      lightwell_tier_osv:
+        description: Lightwell tier
+        type: str
+        default: lightwell
+        choices:
+          - lightwell
+          - public-lightwell-demo
+      lightwell_tech_osv:
+        description: Technology to track
+        type: str
+        default: java
+        choices:
+          - java
+          - python
+          - javascript
+      lightwell_stage_osv:
+        description: Type of fix
+        type: str
+        default: remediated
+        choices:
+          - remediated
+          - predisclosure
+      lightwell_manifest_force:
+        description: When true, download manifest even if server would return 304
+        type: bool
+        default: false
+      osv_get_reference_method:
+        description: How to get and save the reference manifest
+        type: str
+        default: local
+        choices:
+          - local
+      osv_get_local_basedir:
+        description: Base directory for storing OSV files
+        type: str
+        default: "{{ lookup('ansible.builtin.env', 'PWD') | default(lookup('ansible.builtin.env', 'CD'), true) }}"
+      osv_get_inform_method:
+        description: How to inform about new/modified OSV files
+        type: str
+        default: debug
+        choices:
+          - debug
+      osv_get_no_log:
+        description: Whether to no_log sensitive tasks (credentials)
+        type: bool
+        default: true
