@@ -1,0 +1,7 @@
+New OSV file '{{ info_item.item }}' contains a vulnerability of severity '{{ info_item.json.severity.0.score | default('unknown') }}' concerning the {{ info_item.json.affected.0.package.ecosystem }} package '{{ info_item.json.affected.0.package.name }}', fixed in version '{{ info_item.json.affected.0.ranges.0.events.1.fixed }}'.
+{% if info_item.json.published == info_item.json.modified %}
+Published: {{ info_item.json.published }}.
+{% else %}
+Published: {{ info_item.json.published }}, Modified: {{ info_item.json.modified }}.
+{% endif %}
+Someone should do something about it...

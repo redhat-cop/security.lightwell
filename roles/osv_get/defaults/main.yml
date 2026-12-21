@@ -1,0 +1,30 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for osv_get
+#
+# Credentials are read from the environment by default
+lightwell_user: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_USER') }}"
+lightwell_token: "{{ lookup('ansible.builtin.env', 'LIGHTWELL_TOKEN') }}"
+
+lightwell_tier_osv: lightwell  # or public-lightwell-demo
+lightwell_tech_osv: java  # or python or javascript
+lightwell_stage_osv: remediated  # or predisclosure
+
+lightwell_manifest_force: false  # Set to true to avoid getting a 304
+
+# How to get and save the reference manifest file
+osv_get_reference_method: local
+
+## The following block of variables is specific to the local method
+
+# Current directory under Linux resp. Windows, because dot doesn't work
+osv_get_local_basedir: "{{ lookup('ansible.builtin.env', 'PWD') | default(lookup('ansible.builtin.env', 'CD'), true) }}"
+# Directory where to save the reference manifest
+osv_get_local_dir: "{{ osv_get_local_basedir }}/{{ lightwell_tier_osv }}/{{ lightwell_tech_osv }}/{{ lightwell_stage_osv }}"
+# Path to the reference manifest
+osv_get_local_manifest_ref: "{{ osv_get_local_dir }}/PULP_MANIFEST.ref"
+
+# How to inform someone that there are new or modified OSV files
+osv_get_inform_method: debug
+
+osv_get_no_log: true

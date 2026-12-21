@@ -1,0 +1,39 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for osv_get
+
+- name: Include validation tasks
+  ansible.builtin.include_tasks:
+    file: validate.yml
+
+- name: Create temporary directory
+  ansible.builtin.tempfile:
+    state: directory
+    prefix: "osv_get_"
+  register: __osv_get_tempdir
+
+- name: Set variables for temporary manifest and reference files
+  ansible.builtin.set_fact:
+    __osv_get_manifest_tempfile: "{{ __osv_get_tempdir.path }}/PULP_MANIFEST"
+    __osv_get_manifest_tempref: "{{ __osv_get_tempdir.path }}/PULP_MANIFEST.ref"
+
+- name: Include tasks to get reference
+  ansible.builtin.include_tasks:
+    file: ref_get_{{ osv_get_reference_method }}.yml
+
+- name: Include tasks to download manifest
+  ansible.builtin.include_tasks:
+    file: download.yml
+
+- name: Include tasks to compare manifest with reference
+  ansible.builtin.include_tasks:
+    file: compare.yml
+
+- name: Include tasks to save reference
+  ansible.builtin.include_tasks:
+    file: ref_save_{{ osv_get_reference_method }}.yml
+
+- name: Remove temporary directory
+  ansible.builtin.file:
+    state: absent
+    path: "{{ __osv_get_tempdir.path }}"

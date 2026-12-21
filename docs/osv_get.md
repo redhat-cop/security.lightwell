@@ -4,7 +4,7 @@
 compares it with a local reference, and prints the vulnerabilities that are new or whose file content has changed.
 
 `lightwell_tech_osv` selects the technology. `java`, `python` and `javascript` are supported. The default is `java`.
-`lightwell_type_osv` selects the type of fix. `remediated` and `predisclosure` are supported. The default is `remediated`.
+`lightwell_stage_osv` selects the type of fix. `remediated` and `predisclosure` are supported. The default is `remediated`.
 The catalog is the remediated OSV repository for that technology on the Red Hat Pulp content API:
 
 `https://packages.redhat.com/api/pulp-content/lightwell/osv/<technology>/<type>`
@@ -132,7 +132,7 @@ Point the play at another Pulp base URL. The remediated path is appended as `/os
 
 ```bash
 ansible-playbook security.lightwell.osv_get \
-  -e lightwell_tech_osv=python -e lightwell_type_osv=predisclosure \
+  -e lightwell_tech_osv=python -e lightwell_stage_osv=predisclosure \
   -e lightwell_pulp_base_url='https://packages.redhat.com/api/pulp-content/lightwell'
 ```
 
@@ -167,11 +167,11 @@ and `modified`. A missing score is printed as `unknown`.
 | `lightwell_token` | `LIGHTWELL_TOKEN` | HTTP password. Set only through the environment. |
 | `lightwell_pulp_base_url` | `https://packages.redhat.com/api/pulp-content/lightwell` | Pulp content root. |
 | `lightwell_tech_osv` | `java` | Technology to track. `java` or `python` or `javascript`. |
-| `lightwell_type_osv` | `remediated` | Type of fix. `remediated` or `predisclosure`. |
-| `lightwell_osv_url` | `{{ lightwell_pulp_base_url }}/osv/{{ lightwell_tech_osv }}/{{ lightwell_type_osv }}` | Directory of OSV files for the selected technology. |
+| `lightwell_stage_osv` | `remediated` | Type of fix. `remediated` or `predisclosure`. |
+| `lightwell_osv_url` | `{{ lightwell_pulp_base_url }}/osv/{{ lightwell_tech_osv }}/{{ lightwell_stage_osv }}` | Directory of OSV files for the selected technology. |
 | `lightwell_osv_manifest_url` | `{{ lightwell_osv_url }}/PULP_MANIFEST` | Manifest URL. |
 | `lightwell_base_osv_dir` | Current directory as per environment variable `PWD` (Linux) or `CD` (Windows) | Local directory where to create our directory structure. |
-| `lightwell_osv_dir` | `{{ lightwell_base_osv_dir }}/{{ lightwell_tech_osv }}/{{ lightwell_type_osv }}` | Local directory for this technology's manifest files. |
+| `lightwell_osv_dir` | `{{ lightwell_base_osv_dir }}/{{ lightwell_tech_osv }}/{{ lightwell_stage_osv }}` | Local directory for this technology's manifest files. |
 | `lightwell_osv_manifest_file` | `{{ lightwell_osv_dir }}/PULP_MANIFEST` | Local copy of the manifest. |
 | `lightwell_osv_manifest_ref` | `{{ lightwell_osv_dir }}/PULP_MANIFEST.ref` | Previous manifest used as the baseline. |
 | `lightwell_manifest_force` | `false` | When `true`, download the manifest even if the server would return 304. |
