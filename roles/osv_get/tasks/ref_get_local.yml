@@ -1,0 +1,17 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for osv_get
+
+- name: ref_get_local | Create temporary reference file
+  block:
+    - name: ref_get_local | Copy the current manifest reference locally
+      ansible.builtin.copy:
+        src: "{{ osv_get_local_manifest_ref }}"
+        dest: "{{ __osv_get_manifest_tempref }}"
+        remote_src: true
+      register: __osv_get_copy
+  rescue:
+    - name: ref_get_local | Create empty manifest reference locally
+      ansible.builtin.copy:
+        content: ""
+        dest: "{{ __osv_get_manifest_tempref }}"

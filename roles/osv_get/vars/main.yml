@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# vars file for osv_get
+
+lightwell_pulp_base_url: "https://packages.redhat.com/api/pulp-content"
+lightwell_osv_url: "{{ lightwell_pulp_base_url }}/{{ lightwell_tier_osv }}/osv/{{ lightwell_tech_osv }}/{{ lightwell_stage_osv }}"
+lightwell_osv_manifest_url: "{{ lightwell_osv_url }}/PULP_MANIFEST"

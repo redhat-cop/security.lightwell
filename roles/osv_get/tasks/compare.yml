@@ -1,0 +1,89 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for osv_get
+
+- name: compare | Read CSV from Pulp Manifest
+  community.general.read_csv:
+    fieldnames: [file, hash, size]
+    path: "{{ __osv_get_manifest_tempfile }}"
+    key: file
+    unique: true
+  register: __osv_get_manifest
+
+- ansible.builtin.debug:
+    var: __osv_get_manifest.dict
+    verbosity: 2
+
+- name: compare | Read CSV from Pulp Manifest reference
+  community.general.read_csv:
+    fieldnames: [file, hash, size]
+    path: "{{ __osv_get_manifest_tempref }}"
+    key: file
+    unique: true
+  register: __osv_get_manifest_ref
+
+- ansible.builtin.debug:
+    var: __osv_get_manifest_ref.dict
+    verbosity: 2
+
+- name: compare | Get the difference between reference and new version
+  ansible.builtin.set_fact:
+    __osv_get_new: "{{ __osv_get_manifest.dict.keys() | difference(__osv_get_manifest_ref.dict.keys()) }}"
+
+- ansible.builtin.debug:
+    var: __osv_get_new
+    verbosity: 1
+
+- name: compare | Gather information from new OSV files
+  ansible.builtin.uri:
+    method: GET
+    url: "{{ lightwell_osv_url }}/{{ item }}"
+    user: "{{ lightwell_user }}"
+    password: "{{ lightwell_token }}"
+    force: true  # To avoid getting a 304
+  register: __osv_get_new_osv_files
+  loop: "{{ __osv_get_new }}"
+
+- name: compare | Inform user if there is something to be fixed
+  ansible.builtin.include_tasks:
+    file: "inform_{{ osv_get_inform_method }}.yml"
+  vars:
+    __osv_get_inform_msg: "{{ lookup('template', 'info_new.j2') }}"
+    __osv_get_inform_loop: "{{ __osv_get_new_osv_files.results }}"
+
+- name: compare | Get the intersection between reference and new version
+  ansible.builtin.set_fact:
+    __osv_get_same_yaml: >-
+      {% set diff_list = [] %}
+      {% for k in __osv_get_manifest.dict.keys() | intersect(__osv_get_manifest_ref.dict.keys()) %}
+      {% if __osv_get_manifest.dict[k]['hash'] != __osv_get_manifest_ref.dict[k]['hash'] %}
+      {{ diff_list.append(k) }}
+      {% endif %}
+      {% endfor %}
+      {{ diff_list }}
+
+- name: compare | Transform string into list variable
+  ansible.builtin.set_fact:
+    __osv_get_same: "{{ __osv_get_same_yaml | from_yaml }}"
+
+- ansible.builtin.debug:
+    var: __osv_get_same
+    verbosity: 1
+
+- name: compare | Gather information from modified OSV files
+  ansible.builtin.uri:
+    method: GET
+    url: "{{ lightwell_osv_url }}/{{ item }}"
+    user: "{{ lightwell_user }}"
+    password: "{{ lightwell_token }}"
+    force: true  # To avoid getting a 304
+  register: __osv_get_changed_osv_files
+  loop: "{{ __osv_get_same }}"
+  when: __osv_get_manifest.dict[item] != __osv_get_manifest_ref.dict[item]
+
+- name: compare | Inform user if there is something modified
+  ansible.builtin.include_tasks:
+    file: "inform_{{ osv_get_inform_method }}.yml"
+  vars:
+    __osv_get_inform_msg: "{{ lookup('template', 'info_modified.j2') }}"
+    __osv_get_inform_loop: "{{ __osv_get_changed_osv_files.results | reject('skipped') }}"

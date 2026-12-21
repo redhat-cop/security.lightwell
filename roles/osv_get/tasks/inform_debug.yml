@@ -1,0 +1,11 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for osv_get
+
+- name: inform_debug | Inform user if there is something
+  ansible.builtin.debug:
+    msg: "{{ __osv_get_inform_msg }}"
+  loop: "{{ __osv_get_inform_loop }}"
+  loop_control:
+    label: "{{ info_item.item }}"
+    loop_var: info_item

@@ -1,0 +1,25 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for osv_get
+
+- name: download | Download OSV's Pulp Manifest
+  ansible.builtin.uri:
+    method: GET
+    url: "{{ lightwell_osv_manifest_url }}"
+    user: "{{ lightwell_user }}"
+    password: "{{ lightwell_token }}"
+    dest: "{{ __osv_get_manifest_tempfile }}"
+    status_code: [200, 304]
+    force: "{{ lightwell_manifest_force }}"
+  register: __osv_get_result
+  no_log: "{{ osv_get_no_log }}"
+
+- ansible.builtin.debug:
+    var: __osv_get_result
+    verbosity: 1
+
+- name: Finish the play in case of HTTP 304 not changed
+  ansible.builtin.meta: end_play
+  when:
+    - __osv_get_result.status == 304
+    - not lightwell_manifest_force

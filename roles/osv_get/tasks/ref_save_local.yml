@@ -1,0 +1,16 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for osv_get
+
+- name: ref_save_local | Create the local directory for this technology/type
+  ansible.builtin.file:
+    path: "{{ osv_get_local_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: ref_save_local | Overwrite the old reference with the new manifest
+  ansible.builtin.copy:
+    src: "{{ __osv_get_manifest_tempfile }}"
+    dest: "{{ osv_get_local_manifest_ref }}"
+    backup: true
+    remote_src: true

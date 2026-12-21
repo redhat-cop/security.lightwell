@@ -1,0 +1,28 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for osv_get
+
+- name: validate | Require Lightwell credentials from the environment
+  ansible.builtin.assert:
+    that:
+      - lightwell_user | length > 0
+      - lightwell_token | length > 0
+    fail_msg: >-
+      Set LIGHTWELL_USER and LIGHTWELL_TOKEN in the environment before
+      running this playbook. See README.md.
+
+- name: validate | Require a supported OSV technology
+  ansible.builtin.assert:
+    that:
+      - lightwell_tech_osv in ['java', 'python', 'javascript']
+    fail_msg: >-
+      Set lightwell_tech_osv to java or python (or soon javascript).
+      Example: ansible-playbook security.lightwell.osv_get -e lightwell_tech_osv=python
+
+- name: validate | Require a supported OSV type
+  ansible.builtin.assert:
+    that:
+      - lightwell_stage_osv in ['remediated', 'predisclosure']
+    fail_msg: >-
+      Set lightwell_stage_osv to remediated or predisclosure.
+      Example: ansible-playbook security.lightwell.osv_get -e lightwell_stage_osv=python

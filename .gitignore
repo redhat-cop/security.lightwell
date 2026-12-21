@@ -1,3 +1,4 @@
 # Vim temp and backup files
 .*.swp
 *~
+.ansible
