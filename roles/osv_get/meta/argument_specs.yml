@@ -48,14 +48,6 @@ argument_specs:
         description: Base directory for storing OSV files
         type: str
         default: "{{ lookup('ansible.builtin.env', 'PWD') | default(lookup('ansible.builtin.env', 'CD'), true) }}"
-      osv_get_local_dir:
-        description: Directory for storing the reference manifest
-        type: str
-        default: "{{ osv_get_local_basedir }}/{{ lightwell_tier_osv }}/{{ lightwell_tech_osv }}/{{ lightwell_stage_osv }}"
-      osv_get_manifest_ref:
-        description: Path to the reference manifest
-        type: str
-        default: "{{ osv_get_local_dir }}/PULP_MANIFEST.ref"
       osv_get_inform_method:
         description: How to inform about new/modified OSV files
         type: str
