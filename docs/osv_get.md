@@ -161,23 +161,38 @@ and `modified`. A missing score is printed as `unknown`.
 
 ## Playbook variables
 
-| Variable | Default | Role |
+## Role variables
+
+The osv_get role uses the following variables, which can be overridden in the playbook or via command line:
+
+| Variable | Default | Description |
 | --- | --- | --- |
-| `lightwell_user` | `LIGHTWELL_USER` | HTTP username. Set only through the environment. |
-| `lightwell_token` | `LIGHTWELL_TOKEN` | HTTP password. Set only through the environment. |
-| `lightwell_pulp_base_url` | `https://packages.redhat.com/api/pulp-content/lightwell` | Pulp content root. |
-| `lightwell_tech_osv` | `java` | Technology to track. `java` or `python` or `javascript`. |
-| `lightwell_stage_osv` | `remediated` | Type of fix. `remediated` or `predisclosure`. |
-| `lightwell_osv_url` | `{{ lightwell_pulp_base_url }}/osv/{{ lightwell_tech_osv }}/{{ lightwell_stage_osv }}` | Directory of OSV files for the selected technology. |
-| `lightwell_osv_manifest_url` | `{{ lightwell_osv_url }}/PULP_MANIFEST` | Manifest URL. |
-| `lightwell_base_osv_dir` | Current directory as per environment variable `PWD` (Linux) or `CD` (Windows) | Local directory where to create our directory structure. |
-| `lightwell_osv_dir` | `{{ lightwell_base_osv_dir }}/{{ lightwell_tech_osv }}/{{ lightwell_stage_osv }}` | Local directory for this technology's manifest files. |
-| `lightwell_osv_manifest_file` | `{{ lightwell_osv_dir }}/PULP_MANIFEST` | Local copy of the manifest. |
-| `lightwell_osv_manifest_ref` | `{{ lightwell_osv_dir }}/PULP_MANIFEST.ref` | Previous manifest used as the baseline. |
-| `lightwell_manifest_force` | `false` | When `true`, download the manifest even if the server would return 304. |
+| `lightwell_user` | `{{ lookup('ansible.builtin.env', 'LIGHTWELL_USER') }}` | HTTP username for Lightwell API (read from environment) |
+| `lightwell_token` | `{{ lookup('ansible.builtin.env', 'LIGHTWELL_TOKEN') }}` | HTTP token/password for Lightwell API (read from environment) |
+| `lightwell_tier_osv` | `lightwell` | Lightwell tier (`lightwell` or `public-lightwell-demo`) |
+| `lightwell_tech_osv` | `java` | Technology to track (`java`, `python`, or `javascript`) |
+| `lightwell_stage_osv` | `remediated` | Type of fix (`remediated` or `predisclosure`) |
+| `lightwell_manifest_force` | `false` | When `true`, download manifest even if server would return 304 |
+| `osv_get_reference_method` | `local` | How to get and save the reference manifest (`local` only currently supported) |
+| `osv_get_local_basedir` | `{{ lookup('ansible.builtin.env', 'PWD') | default(lookup('ansible.builtin.env', 'CD'), true) }}` | Base directory for storing OSV files |
+| `osv_get_local_dir` | `{{ osv_get_local_basedir }}/{{ lightwell_tier_osv }}/{{ lightwell_tech_osv }}/{{ lightwell_stage_osv }}` | Directory where reference manifest is saved |
+| `osv_get_local_manifest_ref` | `{{ osv_get_local_dir }}/PULP_MANIFEST.ref` | Path to the reference manifest file |
+| `osv_get_inform_method` | `debug` | How to inform about new/modified OSV files (`debug` only currently supported) |
+| `osv_get_no_log` | `true` | Whether to no_log sensitive tasks (credentials) |
 
-Override the technology, URL, path, or `lightwell_manifest_force` values with `-e`. Leave the two credential variables to the environment.
+Derived variables (computed from above, typically not overridden):
+- `lightwell_pulp_base_url`: `https://packages.redhat.com/api/pulp-content/lightwell`
+- `lightwell_osv_url`: `{{ lightwell_pulp_base_url }}/osv/{{ lightwell_tech_osv }}/{{ lightwell_stage_osv }}`
+- `lightwell_osv_manifest_url`: `{{ lightwell_osv_url }}/PULP_MANIFEST`
+- `lightwell_base_osv_dir`: `{{ lookup('ansible.builtin.env', 'PWD') | default(lookup('ansible.builtin.env', 'CD'), true) }}`
+- `lightwell_osv_dir`: `{{ lightwell_base_osv_dir }}/{{ lightwell_tech_osv }}/{{ lightwell_stage_osv }}`
+- `lightwell_osv_manifest_file`: `{{ lightwell_osv_dir }}/PULP_MANIFEST`
+- `lightwell_osv_manifest_ref`: `{{ lightwell_osv_dir }}/PULP_MANIFEST.ref`
 
+Override variables with `-e` when running the playbook:
+```bash
+ansible-playbook security.lightwell.osv_get -e lightwell_tech_osv=python -e lightwell_stage_osv=predisclosure
+```
 ## Files left in the work directory
 
 Each technology keeps its own manifest. Java and Python baselines stay independent.
